@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed Tawheed - دليل تصميم UI/UX الاحترافي</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #6a0dad;
+            --secondary-color: #9370db;
+            --light-color: #e6d7ff;
+            --dark-color: #4b0082;
+            --text-color: #333;
+            --light-text: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-color);
+            background-color: #f9f7ff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 4px 12px rgba(106, 13, 173, 0.2);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--light-text) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></svg>');
+            background-size: 20px 20px;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(106, 13, 173, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(106, 13, 173, 0.2);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-weight: 600;
+            padding: 15px 20px;
+            border: none;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        .list-group-item {
+            border: none;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(106, 13, 173, 0.1);
+        }
+        
+        .list-group-item:last-child {
+            border-bottom: none;
+        }
+        
+        .list-group-item i {
+            color: var(--primary-color);
+            margin-left: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 30px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(106, 13, 173, 0.3);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .bg-light-section {
+            background-color: #f3ebff;
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 15px rgba(106, 13, 173, 0.2);
+        }
+        
+        .quiz-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(106, 13, 173, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .quiz-options {
+            margin-bottom: 30px;
+        }
+        
+        .quiz-option {
+            background-color: #f9f7ff;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--secondary-color);
+            background-color: #f3ebff;
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(106, 13, 173, 0.1);
+        }
+        
+        .quiz-option.correct {
+            border-color: #28a745;
+            background-color: rgba(40, 167, 69, 0.1);
+        }
+        
+        .quiz-option.incorrect {
+            border-color: #dc3545;
+            background-color: rgba(220, 53, 69, 0.1);
+        }
+        
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .quiz-result {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(106, 13, 173, 0.05), rgba(147, 112, 219, 0.1));
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .result-score {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 50px 0 30px;
+        }
+        
+        .footer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            padding: 5px 0;
+        }
+        
+        .footer-link:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-left: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--light-color);
+            transform: translateY(-5px);
+        }
+        
+        .next-site-btn {
+            display: inline-block;
+            background: white;
+            color: var(--primary-color);
+            border-radius: 30px;
+            padding: 15px 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            margin-top: 20px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .next-site-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+            color: var(--primary-color);
+        }
+        
+        .example-card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(106, 13, 173, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .example-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(106, 13, 173, 0.2);
+        }
+        
+        .example-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px 20px;
+            font-weight: 600;
+        }
+        
+        .example-body {
+            padding: 20px;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .difficulty-easy {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .difficulty-medium {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .difficulty-hard {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .section-padding {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-palette ms-2"></i> Ahmed Tawheed
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#strategy">الاستراتيجية وعمارة المعلومات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ui-process">عملية تصميم واجهة المستخدم</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ux-process">عملية تجربة المستخدم</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#methodologies">المنهجيات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#development">تطوير فكرة المشروع</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#research">البحث</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#quiz">اختبار</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content" data-aos="fade-right">
+                        <h1 class="hero-title">دليل تصميم UI/UX الاحترافي</h1>
+                        <p class="hero-subtitle">من الاستراتيجية إلى التنفيذ - دليل شامل لتصميم تجارب مستخدم فعالة</p>
+                        <a href="#strategy" class="btn btn-light btn-lg">
+                            ابدأ التعلم <i class="fas fa-arrow-left ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-center" data-aos="fade-left">
+                        <i class="fas fa-laptop-code" style="font-size: 15rem; opacity: 0.7;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy and Information Architecture Section -->
+    <section id="strategy" class="section-padding">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">Strategy و Information Architecture</h2>
+            <p class="text-center mb-5" data-aos="fade-up">الاستراتيجية وعمارة المعلومات</p>
+            
+            <div class="row mb-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">الشرح</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>الـ Strategy في تصميم المنتجات يعني تحديد ليه المنتج موجود: أهداف العمل (business goals)، احتياجات المستخدمين، مقياس النجاح (KPIs)، والجمهور المستهدف. من غير استراتيجية، التصميم بيبقى حلو بس مش له تأثير.</p>
+                            <p>الـ Information Architecture (IA) يعني ترتيب وتنظيم المحتوى والوظائف—إزاي الناس تلاقي الحاجة بسرعة وبشكل منطقي: خرائط الموقع، تسميات القوائم، تصنيفات، تسلسل الشاشات، وأنظمة التنقل.</p>
+                            <p><strong>المكونات الأساسية:</strong> هدف تجاري + تحليل جمهور + محتوى + خرائط سلكية (sitemaps) + تصنيفات (taxonomy) + تجربة تنقل (navigation) + خرائط تدفق المستخدم.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">دور الاستراتيجية وIA في UI/UX</h4>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    تحدد ما هي الشاشات الضرورية وترتيبها.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    تخفف من عبء الإدراكي على المستخدم (less cognitive load).
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    تساعد المحتوى يظهر في المكان الصح وبالتالي تحسّن معدلات التحويل.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    تُسهل عمل الفريق (front-end/devs/content).
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    تُقلل الـ rework لأن كل حاجة متوثقة.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-center mb-4" data-aos="fade-up">5 أمثلة توضيحية</h3>
+            
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">قائمة رئيسية بسيطة لموقع شخصي</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-easy">سهل</span>
+                            <p>صفحات: عني - أعمال - مدونة - تواصل. ترتيب واضح مع تسمية بسيطة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">هيكل تصنيفات لمتجر إلكتروني صغير</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-medium">سهل-متوسط</span>
+                            <p>تصنيفات: ملابس → رجالي/نسائي → نوع. مثال على اختيار تسمية مناسبة لكل فئة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">خريطة موقع لموقع إخباري</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-medium">متوسط</span>
+                            <p>تصنيف للأخبار بحسب الموضوع، صفحة أرشيف، تاجز، واستراتيجية لصفحات رئيسية للموضوعات.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">تصميم بنية لقائمة فلترة لعقارات</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-hard">متوسط-صعب</span>
+                            <p>خصائص متعدد المستويات (منطقة → نوع عقار → عدد غرف → سعر) مع ضمان سهولة البحث.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">نموذج معلومات لتطبيق تحليلات داخلي</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-hard">صعب</span>
+                            <p>إعداد هياكل بيانات، أذونات، dashboards متعددة للمستخدمين المختلفين وربطها بتسميات مترابطة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-center mt-5 mb-4" data-aos="fade-up">5 أمثلة تطبيقية لدور IA في UI/UX</h3>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-tag"></i>
+                            </div>
+                            <h5 class="card-title">تغيير تسمية زر "ابحث"</h5>
+                            <p class="card-text">لـ "اعثر على منتجك" لتقليل الالتباس (سهل).</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-compress-alt"></i>
+                            </div>
+                            <h5 class="card-title">دمج صفحات فرعية متكررة</h5>
+                            <p class="card-text">في صفحة واحدة مع أقسام قابلة للطي (progressive disclosure).</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-bars"></i>
+                            </div>
+                            <h5 class="card-title">عمل mega-menu</h5>
+                            <p class="card-text">لموقع تجارة فيه آلاف الأصناف لتقليل خطوات الوصول (متوسط).</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-filter"></i>
+                            </div>
+                            <h5 class="card-title">إنشاء نظام تصنيفات faceted search</h5>
+                            <p class="card-text">يساعد المستخدم يفلتر بسرعة (متوسط-صعب).</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <h5 class="card-title">إعادة تنظيم لوحة تحكم داخلية</h5>
+                            <p class="card-text">بحسب أدوار المستخدم لتقليل التعقيد (صعب).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UI Process Section -->
+    <section id="ui-process" class="section-padding bg-light-section">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">UI Process</h2>
+            <p class="text-center mb-5" data-aos="fade-up">عملية تصميم واجهة المستخدم</p>
+            
+            <div class="row mb-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">الشرح</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>عملية الـ UI تركز على الشكل والتفاعل البصري: كيف يظهر المنتج، الأنماط البصرية، المكونات، والأداء البصري. عادة تمشي خطوة بخطوة: مقتبس بسيط: Research → Wireframes → Visual Design → Components/Pattern Library → Prototype → Handoff → QA.</p>
+                            <p><strong>ما الذي يتضمنه UI:</strong> نظام ألوان، Typography، أيقونات، Grid system، أنماط أزرار/حقول، تفاعلات (micro-interactions)، responsive rules، design tokens.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">دور UI داخل UI/UX</h4>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    يبني الشق الجمالي والوظيفي للمسارات اللي حددها الـ UX.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    يسهّل الاستخدام عبر قواعد مرئية ثابتة.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    يحسّن الانطباع الأول ويقوّي الثقة.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    يعزّز الوصولية (contrast, sizes).
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    يقلل زمن التطوير لما يكون فيه component library.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-center mb-4" data-aos="fade-up">5 أمثلة توضيحية</h3>
+            
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">قواعد استخدام الألوان لنفس الموقع</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-easy">سهل</span>
+                            <p>تحديد primary/secondary/background.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">نظام أزرار موحّد</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-medium">سهل-متوسط</span>
+                            <p>Primary/Secondary/Tertiary: أحجام، حالات Hover/Disabled.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">سلوك responsive لnavbar</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-medium">متوسط</span>
+                            <p>تتحول لـ hamburger على الموبايل وتتأكد من المساحات اللمسية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">مكتبة مكونات قابلة لإعادة الاستخدام</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-hard">متوسط-صعب</span>
+                            <p>Buttons, Inputs, Cards موحدة بتوثيق.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">تصميم system من design tokens</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-hard">صعب</span>
+                            <p>ألوان، أحجام، مسافات كوّنوا tokens قابلة للبرمجة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-center mt-5 mb-4" data-aos="fade-up">5 أمثلة تطبيقية في UI/UX</h3>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-mouse-pointer"></i>
+                            </div>
+                            <h5 class="card-title">وضع أزرار CTA بارزة</h5>
+                            <p class="card-text">لتحسين معدل التحويل.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-ruler-horizontal"></i>
+                            </div>
+                            <h5 class="card-title">استخدام spacing ثابت</h5>
+                            <p class="card-text">يجعل القراءة أسهل ويقلل الارتباك.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h5 class="card-title">إضافة حالة خطأ واضحة</h5>
+                            <p class="card-text">لحقل المدخلات لتقليل الأخطاء.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-icons"></i>
+                            </div>
+                            <h5 class="card-title">إنشاء دليل أيقونات</h5>
+                            <p class="card-text">لتوحيد المعنى البصري.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <h5 class="card-title">عمل micro-interaction</h5>
+                            <p class="card-text">عند إضافة منتج للسلة ليؤكد الفعل للمستخدم.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UX Process Section -->
+    <section id="ux-process" class="section-padding">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">UX Process</h2>
+            <p class="text-center mb-5" data-aos="fade-up">عملية تجربة المستخدم</p>
+            
+            <div class="row mb-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">الشرح</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>الـ UX أوسع: يدرس تجربة المستخدم الكاملة — من أول تواصل للهدف النهائي. عملية الـ UX: Discovery → User Research → Define (personas, jobs-to-be-done) → Ideate → Prototype → Test → Iterate → Deliver. التركيز على مشاكل المستخدم وحلول قابلة للاختبار.</p>
+                            <p><strong>الأدوات/المخرجات:</strong> بحث المستخدم، personas، journey maps، user flows، wireframes، اختبار قابلية الاستخدام (usability testing)، تقارير اكتشاف الأنماط.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">دور UX داخل UI/UX</h4>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    يحدد ما الذي يجب أن نصممه ولماذا.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    يختبر الفرضيات قبل البناء لتقليل المخاطر.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    يعطينا خرائط للقرارات (user needs → features).
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    يضمن المنتج مفيد وسهل ومرضي للمستخدم.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    يعمل كجسر بين البزنس والتكنولوجيا.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-center mb-4" data-aos="fade-up">5 أمثلة توضيحية</h3>
+            
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">إجراء مقابلة فردية مع 5 مستخدمين</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-easy">سهل</span>
+                            <p>جمع pain points أساسية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">عمل persona بسيطة</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-medium">سهل-متوسط</span>
+                            <p>وصف المستخدم، أهدافه، مشاكل.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">رسم user journey لعملية الشراء الأولى</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-medium">متوسط</span>
+                            <p>نقاط الاحتكاك والفرص.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">إجراء اختبارات قابلية استخدام</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-hard">متوسط-صعب</span>
+                            <p>على نموذج تفاعلي: تسجيل المشكلات وتصنيفها.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">تصميم وإدارة دراسة يوميات</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-hard">صعب</span>
+                            <p>diary study لمراقبة استخدام طويل الأمد.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-center mt-5 mb-4" data-aos="fade-up">5 أمثلة تطبيقية لبحث UX في مشاريع UI/UX</h3>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <h5 class="card-title">تغيير ترتيب خطوات الدفع</h5>
+                            <p class="card-text">بعد اكتشاف أن المستخدمين بيتخلعوا عند إدخال بيانات البطاقة (سهل).</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <h5 class="card-title">تبسيط نموذج التسجيل</h5>
+                            <p class="card-text">بعد قياس وقت إكمال طويل (متوسط).</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h5 class="card-title">إضافة تلميحات وظيفية</h5>
+                            <p class="card-text">على الشاشة بعد اختبار يظهر أن المستخدمين مش فاهمين وظيفة زر (متوسط).</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h5 class="card-title">إعادة تصميم صفحة المنتج</h5>
+                            <p class="card-text">بناءً على تحليلات وأنماط سلوك (متوسط-صعب).</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-vial"></i>
+                            </div>
+                            <h5 class="card-title">إطلاق تجربة A/B</h5>
+                            <p class="card-text">لنسخة صفحة رئيسية بقياس الفروقات في التحويل (صعب).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Waterfall vs Agile Section -->
+    <section id="methodologies" class="section-padding bg-light-section">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">Waterfall vs Agile</h2>
+            <p class="text-center mb-5" data-aos="fade-up">شلالي مقابل أجايل</p>
+            
+            <div class="row mb-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">الشرح</h4>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Waterfall (الشلالي):</strong> خطة متسلسلة: مواصفات → تصميم → بناء → اختبار → إطلاق. مناسب لمشروعات ثابتة ومتطلبات معروفة.</p>
+                            <p><strong>Agile (أجايل):</strong> تكرارات قصيرة (sprints)، تسليم تدريجي، تفاعل مستمر مع العملاء، قابلية للتغيير.</p>
+                            <p><strong>الفرق الرئيسي:</strong> التنبؤ مقابل الاستجابة. Waterfall أكبر على التوثيق، Agile أكبر على التجربة والتعلم المستمر.</p>
+                            <p><strong>مزايا/عيوب (مختصر):</strong></p>
+                            <ul>
+                                <li><strong>Waterfall:</strong> واضح، مناسب للعقود، لكن مرنته قليلة.</li>
+                                <li><strong>Agile:</strong> مرن، يدعم اختبار المستخدم المبكر، لكن يمكن يخلق ارتباك لو ما في تنسيق جيد.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">تأثير المنهجية على UI/UX</h4>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    في Agile، لازم تعمل تصميمات قابلة للتجزئة (atomic components)، وتسوّي اختبارات سريعة.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    في Waterfall، تصمم بشكل كامل قبل التطوير — مفيد لو المواصفات ثابتة.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    أفضل حلول كتير: هجين — تصميم سريع + توثيق أساسي + اختبارات مستمرة.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-center mb-4" data-aos="fade-up">5 أمثلة لبيئات العمل</h3>
+            
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">موقع اطلاع (brochure) بسيط</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-easy">سهل</span>
+                            <p>Waterfall: متطلبات ثابتة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">متجر إلكتروني يتطور باستمرار</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-medium">سهل-متوسط</span>
+                            <p>Agile: ميزات جديدة كل سبرنت.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">منتج SaaS بتحديثات أسبوعية</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-medium">متوسط</span>
+                            <p>Dual-track/Agile: designers يعملوا مع الـ devs.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">مشروع حكومي كبير</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-hard">متوسط-صعب</span>
+                            <p>Waterfall + phases: توثيق كبير ومتطلبات رسمية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">تصميم نظام واجهات (DesignOps)</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-hard">صعب</span>
+                            <p>Agile مع governance قوي داخل شركة كبيرة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developing Project Idea Section -->
+    <section id="development" class="section-padding">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">Developing your project idea</h2>
+            <p class="text-center mb-5" data-aos="fade-up">تطوير فكرة المشروع</p>
+            
+            <div class="row mb-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">الشرح</h4>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>الخطوات العملية:</strong> تفريغ الفكرة → تحديد المشكلة → قيمة مقترحة → تحليل السوق والمنافسة → تحديد الجمهور → صياغة ميزات MVP → اختبار سريع → خطة تنفيذ. الهدف: تحويل فكرة ضبابية لحاجة قابلة للاختبار بأقل تكلفة.</p>
+                            <p><strong>أدوات مفيدة:</strong> Value Proposition Canvas, Lean Canvas, user interviews, landing page tests, prototypes، roadmap.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">دور التطوير في UI/UX</h4>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    يحدد اتجاه التصميم (ماذا نصمم الآن وماذا نأجل).
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    يوفر إطار لتجارب المستخدمين الأولية.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    يسهل اخذ قرارات أولية حول الميزات وتجربة الاستخدام.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    يساعد في تجنب بناء ميزات غير مرغوبة.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    يوجّه اختبارات المستخدم وترتيب الأولويات.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-center mb-4" data-aos="fade-up">5 أمثلة توضيحية</h3>
+            
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">اختبار فكرة بصفحة هبوط</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-easy">سهل</span>
+                            <p>fake landing page: تشوف تفاعل الناس مع CTA.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">عمل استبيان قصير</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-medium">سهل-متوسط</span>
+                            <p>لمعرفة الاهتمام.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">امتحان سوق بسيط</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-medium">متوسط</span>
+                            <p>concierge MVP: تقديم الخدمة يدوياً قبل بناء النظام.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">بناء نموذج أولي قابل للنقر</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-hard">متوسط-صعب</span>
+                            <p>وقياس التفاعل.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">تحليل جدوى تقنية ومالية</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-hard">صعب</span>
+                            <p>لفكرة بها تكاملات مع أنظمة كبيرة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-center mt-5 mb-4" data-aos="fade-up">5 أمثلة تطبيقية لتطوير الفكرة في UI/UX</h3>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-mouse-pointer"></i>
+                            </div>
+                            <h5 class="card-title">عمل CTA على صفحة هبوط</h5>
+                            <p class="card-text">لقياس الطلب قبل البرمجة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-sitemap"></i>
+                            </div>
+                            <h5 class="card-title">تصميم سيناريوهات استخدام رئيسية</h5>
+                            <p class="card-text">قبل تصميم الواجهات.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-vial"></i>
+                            </div>
+                            <h5 class="card-title">استخدام prototype</h5>
+                            <p class="card-text">لاختبار افتراضات التسجيل والدفع.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h5 class="card-title">بناء MVP بواجهة بسيطة</h5>
+                            <p class="card-text">لاختبار retention.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-route"></i>
+                            </div>
+                            <h5 class="card-title">استخدام خرائط الرحلة</h5>
+                            <p class="card-text">لتحديد أي خطوة تبني أولاً.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section id="research" class="section-padding bg-light-section">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">How to research as UI/UX designer</h2>
+            <p class="text-center mb-5" data-aos="fade-up">إزاي تعمل بحث كمصمم UI/UX</p>
+            
+            <div class="row mb-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">الشرح</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>البحث هو حجر الأساس: بيفرق لو عملته صح. أنواع البحث: كمي (quantitative) زي التحليلات، A/B، والـ metrics؛ نوعي (qualitative) زي المقابلات، الملاحظة، diary studies. كل أداة ليها وقتها ومكانها. تراكب الأدلتين أفضل.</p>
+                            <p><strong>الطرق والتقنيات الأساسية:</strong> مقابلات، استبيانات، تحليلات سلوكية (analytics)، heatmaps، اختبار قابلية الاستخدام، card sorting، tree testing، competitive analysis، heuristic evaluation، field studies.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">نصايح عملية</h4>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    دايمًا ابني فرضيات تختبرها.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    جمع بيانات متعددة المصادر.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    سجل واخد ملاحظات قابلة للقياس.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    خلي البحث مستمر، مش مجرد مرحلة واحدة.
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    وثّق النتائج وحوّلها لقرارات تصميمية.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-center mb-4" data-aos="fade-up">5 أمثلة توضيحية</h3>
+            
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">استبيان بسيط على 50 شخص</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-easy">سهل</span>
+                            <p>أسئلة حول استخدام ورضا.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">مقابلات لمدة 30 دقيقة مع 5 مستخدمين</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-medium">سهل-متوسط</span>
+                            <p>استخراج pain points.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">تحليل Google Analytics لمسار التحويل</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-medium">متوسط</span>
+                            <p>تحديد صفحة الخروج.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">اختبار قابلية استخدام مع 8-10 مشاركين</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-hard">متوسط-صعب</span>
+                            <p>على prototype.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="example-card">
+                        <div class="example-header">
+                            <h5 class="mb-0">Tree-testing وcard-sorting</h5>
+                        </div>
+                        <div class="example-body">
+                            <span class="difficulty-badge difficulty-hard">صعب</span>
+                            <p>على موقع كبير: إعادة تنظيم المعلومات على نطاق واسع.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-center mt-5 mb-4" data-aos="fade-up">5 أمثلة تطبيقية لبحث UI/UX</h3>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-vial"></i>
+                            </div>
+                            <h5 class="card-title">A/B testing لعنوان الصفحة</h5>
+                            <p class="card-text">لقياس CTR.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <h5 class="card-title">Heatmap</h5>
+                            <p class="card-text">لتحليل أماكن التفاعل على الصفحة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-sort"></i>
+                            </div>
+                            <h5 class="card-title">Card sorting</h5>
+                            <p class="card-text">لإعادة تنظيم قائمة المنتجات.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h5 class="card-title">مقابلات متسلسلة</h5>
+                            <p class="card-text">لفهم رحلات المستخدم الطويلة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h5 class="card-title">Heuristic evaluation</h5>
+                            <p class="card-text">لتصحيح مشاكل شائعة في واجهات سابقة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="section-padding">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">اختبار تقييم المعرفة</h2>
+            <p class="text-center mb-5" data-aos="fade-up">10 أسئلة اختيار من متعدد</p>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="quiz-container" data-aos="fade-up">
+                        <div id="quiz-content">
+                            <!-- Quiz content will be dynamically generated -->
+                        </div>
+                        
+                        <div class="quiz-navigation">
+                            <button id="prev-btn" class="btn btn-outline-primary" disabled>
+                                <i class="fas fa-arrow-right me-2"></i> السابق
+                            </button>
+                            <span id="question-counter">1 / 10</span>
+                            <button id="next-btn" class="btn btn-primary">
+                                التالي <i class="fas fa-arrow-left ms-2"></i>
+                            </button>
+                        </div>
+                        
+                        <div id="quiz-result" class="quiz-result">
+                            <div class="result-score" id="score-display">0/10</div>
+                            <h3>نتيجة الاختبار</h3>
+                            <p id="result-message"></p>
+                            <button id="restart-quiz" class="btn btn-primary mt-3">
+                                إعادة الاختبار <i class="fas fa-redo ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Topics Section -->
+    <section class="section-padding bg-light-section">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">عناوين رئيسية للبحث أكثر</h2>
+            <p class="text-center mb-5" data-aos="fade-up">لو عايز تغوص أكتر</p>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-sitemap"></i>
+                            </div>
+                            <h5 class="card-title">Foundations of Information Architecture</h5>
+                            <p class="card-text">sitemaps, taxonomies, labeling</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-cubes"></i>
+                            </div>
+                            <h5 class="card-title">Design Systems & Component Libraries</h5>
+                            <p class="card-text">patterns, tokens</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h5 class="card-title">User Research Methods</h5>
+                            <p class="card-text">qualitative vs quantitative</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-vial"></i>
+                            </div>
+                            <h5 class="card-title">Usability Testing Techniques</h5>
+                            <p class="card-text">moderated vs unmoderated</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-hand-pointer"></i>
+                            </div>
+                            <h5 class="card-title">Interaction Design Patterns</h5>
+                            <p class="card-text">Micro-interactions</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-universal-access"></i>
+                            </div>
+                            <h5 class="card-title">Accessibility (WCAG)</h5>
+                            <p class="card-text">Inclusive Design</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="700">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h5 class="card-title">Lean UX and Dual-track Agile</h5>
+                            <p class="card-text">سريع ومرن</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="800">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h5 class="card-title">Heuristic Evaluation</h5>
+                            <p class="card-text">Cognitive Load Theory</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="900">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-drafting-compass"></i>
+                            </div>
+                            <h5 class="card-title">Prototyping Tools</h5>
+                            <p class="card-text">Fidelity Choices (low-fi vs high-fi)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="1000">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h5 class="card-title">Analytics for Product Design</h5>
+                            <p class="card-text">funnels, cohort, retention</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="1100">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <h5 class="card-title">Content Strategy for UX</h5>
+                            <p class="card-text">tone, microcopy</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="1200">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <h5 class="card-title">UX Metrics and KPIs</h5>
+                            <p class="card-text">task success, time-on-task, NPS</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="1300">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-sort"></i>
+                            </div>
+                            <h5 class="card-title">Card Sorting and Tree Testing</h5>
+                            <p class="card-text">best practices</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="1400">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h5 class="card-title">DesignOps</h5>
+                            <p class="card-text">scaling design in organizations</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="1500">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h5 class="card-title">Conversion Rate Optimization</h5>
+                            <p class="card-text">CRO for UI/UX</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3 class="footer-title">Ahmed Tawheed</h3>
+                    <p>موقع تفاعلي متخصص في تصميم واجهات المستخدم وتجربة المستخدم (UI/UX) لتقديم محتوى تعليمي احترافي.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">روابط سريعة</h5>
+                    <a href="#strategy" class="footer-link">الاستراتيجية وعمارة المعلومات</a>
+                    <a href="#ui-process" class="footer-link">عملية تصميم واجهة المستخدم</a>
+                    <a href="#ux-process" class="footer-link">عملية تجربة المستخدم</a>
+                    <a href="#methodologies" class="footer-link">المنهجيات</a>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">أقسام الموقع</h5>
+                    <a href="#development" class="footer-link">تطوير فكرة المشروع</a>
+                    <a href="#research" class="footer-link">البحث</a>
+                    <a href="#quiz" class="footer-link">الاختبار</a>
+                    <a href="#" class="footer-link">المصادر</a>
+                </div>
+                
+                <!-- <div class="col-lg-4 mb-4">
+                    <h5 class="footer-title">تابعنا</h5>
+                    <p>اشترك في نشرتنا البريدية للحصول على أحدث المقالات والمصادر في مجال تصميم UI/UX.</p>
+                    <div class="input-group mt-3">
+                        <input type="email" class="form-control" placeholder="بريدك الإلكتروني">
+                        <button class="btn btn-light" type="button">اشترك</button>
+                    </div>
+                </div>
+            </div> -->
+            
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.2);">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 Ahmed Tawheed. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="./w3.html" class="next-site-btn">
+                        الانتقال للموقع التالي <i class="fas fa-arrow-left ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+        
+        // Quiz data
+        const quizData = [
+            {
+                question: "ما الغرض الأساسي من Information Architecture؟",
+                options: ["اختيار ألوان جذابة للموقع", "ترتيب وتنظيم المحتوى لسهولة الوصول", "كتابة أكواد الواجهات", "تحسين أداء السيرفر"],
+                correctAnswer: 1
+            },
+            {
+                question: "أي مما يلي يعتبر مخرجا شائعًا لعملية UX؟",
+                options: ["Component Library", "Persona", "SVG Icons", "Dockerfile"],
+                correctAnswer: 1
+            },
+            {
+                question: "في منهجية Agile، ماذا يعني 'sprint'?",
+                options: ["وثيقة متطلبات نهائية", "دورة تطوير قصيرة ومركزة", "اسم أداة تصميم", "تقرير تحليل مالي"],
+                correctAnswer: 1
+            },
+            {
+                question: "ما أفضل طريقة لمعرفة إذا كانت تسمية القائمة مفهومة للمستخدمين؟",
+                options: ["مشاهدة اللون عند hover", "إجراء card sorting أو اختبار شجرة (tree testing)", "تغيير حجم الخط", "كتابة نص بديل (alt text)"],
+                correctAnswer: 1
+            },
+            {
+                question: "أي أداة تُستخدم لاختبار قابلية استخدامٍ سريع على نموذج تفاعلي؟",
+                options: ["Unit tests", "Usability testing مع 5-8 مستخدمين", "Load testing", "Static code analysis"],
+                correctAnswer: 1
+            },
+            {
+                question: "ما المقصود بـ MVP؟",
+                options: ["Most Visual Prototype", "Minimum Viable Product (أصغر منتج قابل للاختبار)", "Maximum Viable Plan", "Multi-variable Performance"],
+                correctAnswer: 1
+            },
+            {
+                question: "أي من هذه ليست تقنية بحث نوعي؟",
+                options: ["مقابلات المستخدمين", "Diary studies", "Heatmaps", "Field observation"],
+                correctAnswer: 2
+            },
+            {
+                question: "ما الفائدة الأساسية لإنشاء نظام مكونات (component library) في UI؟",
+                options: ["تقليل تكلفة السيرفر", "توحيد الواجهة وتجربة أسرع في التطوير", "تحسين SEO", "زيادة حجم التطبيق"],
+                correctAnswer: 1
+            },
+            {
+                question: "في Waterfall، ما هي المرحلة التي تسبق الاختبار عادة؟",
+                options: ["التصميم التفصيلي (detailed design) أو التطوير (development)", "إطلاق المنتج", "A/B testing", "Continuous deployment"],
+                correctAnswer: 0
+            },
+            {
+                question: "أي تقنية مناسبة لإيجاد المشكلات في مسار الدفع (checkout)؟",
+                options: ["Card sorting", "Analytics + Session recordings + Usability testing", "Logo redesign", "Minifying CSS"],
+                correctAnswer: 1
+            }
+        ];
+        
+        // Quiz variables
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = [];
+        
+        // DOM elements
+        const quizContent = document.getElementById('quiz-content');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const questionCounter = document.getElementById('question-counter');
+        const quizResult = document.getElementById('quiz-result');
+        const scoreDisplay = document.getElementById('score-display');
+        const resultMessage = document.getElementById('result-message');
+        const restartQuizBtn = document.getElementById('restart-quiz');
+        
+        // Initialize quiz
+        function initQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = [];
+            quizResult.style.display = 'none';
+            quizContent.style.display = 'block';
+            showQuestion();
+            updateButtons();
+        }
+        
+        // Show current question
+        function showQuestion() {
+            const question = quizData[currentQuestion];
+            let optionsHTML = '';
+            
+            question.options.forEach((option, index) => {
+                optionsHTML += `
+                    <div class="quiz-option" data-index="${index}">
+                        ${String.fromCharCode(65 + index)}) ${option}
+                    </div>
+                `;
+            });
+            
+            quizContent.innerHTML = `
+                <div class="quiz-question">${currentQuestion + 1}. ${question.question}</div>
+                <div class="quiz-options">
+                    ${optionsHTML}
+                </div>
+            `;
+            
+            // Add click event to options
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    document.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Store user answer
+                    userAnswers[currentQuestion] = parseInt(this.dataset.index);
+                });
+            });
+            
+            // Restore previous answer if exists
+            if (userAnswers[currentQuestion] !== undefined) {
+                document.querySelectorAll('.quiz-option')[userAnswers[currentQuestion]].classList.add('selected');
+            }
+            
+            // Update question counter
+            questionCounter.textContent = `${currentQuestion + 1} / ${quizData.length}`;
+        }
+        
+        // Update navigation buttons
+        function updateButtons() {
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.innerHTML = 'إنهاء الاختبار <i class="fas fa-check ms-2"></i>';
+            } else {
+                nextBtn.innerHTML = 'التالي <i class="fas fa-arrow-left ms-2"></i>';
+            }
+        }
+        
+        // Show quiz results
+        function showResults() {
+            quizContent.style.display = 'none';
+            quizResult.style.display = 'block';
+            
+            // Calculate score
+            score = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === quizData[index].correctAnswer) {
+                    score++;
+                }
+            });
+            
+            // Display score
+            scoreDisplay.textContent = `${score} / ${quizData.length}`;
+            
+            // Display message based on score
+            let message = '';
+            if (score >= 8) {
+                message = 'ممتاز! لديك معرفة ممتازة بمجال تصميم UI/UX.';
+            } else if (score >= 6) {
+                message = 'جيد جداً! لديك معرفة جيدة ولكن يمكنك تحسينها في بعض المجالات.';
+            } else if (score >= 4) {
+                message = 'متوسط. تحتاج إلى المزيد من التعلم وال practice في مجال تصميم UI/UX.';
+            } else {
+                message = 'مبتدئ. نوصي بدراسة المواد المقدمة في الموقع بشكل أعمق.';
+            }
+            
+            resultMessage.textContent = message;
+        }
+        
+        // Event listeners
+        prevBtn.addEventListener('click', function() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+                updateButtons();
+            }
+        });
+        
+        nextBtn.addEventListener('click', function() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                showQuestion();
+                updateButtons();
+            } else {
+                showResults();
+            }
+        });
+        
+        restartQuizBtn.addEventListener('click', initQuiz);
+        
+        // Initialize quiz on page load
+        initQuiz();
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
